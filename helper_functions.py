@@ -147,6 +147,8 @@ def try_download(download_info: DownloadInfo) -> None:
         print(f"{output_path}/{download_info.output_file_name} already exists. Skipping download.")
         return
 
+    # Make it if it doesn't exist
+    os.makedirs(output_path, exist_ok=True)
 
     # Check if downloaded (in data or raw but not copied to output path) but not unzipped
     if os.path.isfile(data_path / download_info.file):
