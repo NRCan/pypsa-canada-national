@@ -78,7 +78,7 @@ GRFR_DINFO: DownloadInfo = DownloadInfo(
     file="output_pfaf_07_DATA_YEAR.nc",
     url="https://g-9d078a.0f1d28.a567.data.globus.org/",
     output_path=Path("data/map_files/GRFR"),
-    output_file_name="",
+    output_file_name="output_pfaf_07_DATA_YEAR.nc",
     manual_url="",
 )
 
@@ -143,8 +143,12 @@ def try_download(download_info: DownloadInfo) -> None:
     output_path = Path(cwd, download_info.output_path)
 
     # Check if if the file or the output folder (for zips) already exists in the output path
-    if os.path.isfile(output_path / download_info.output_file_name) or os.path.isdir(output_path):
+    if download_info.output_file_name and os.path.isfile(output_path / download_info.output_file_name):
         print(f"{output_path}/{download_info.output_file_name} already exists. Skipping download.")
+        return
+    # TODO make check on .zip outputs rather than just the folder
+    elif download_info.output_file_name == "" and os.path.isdir(output_path):
+        print(f"{output_path} already exists. Skipping download.")
         return
 
     # Make it if it doesn't exist
