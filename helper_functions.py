@@ -33,7 +33,7 @@ class DownloadInfo:
     file: str  # Raw name of the file to download
     url: str  # URL for automatic download the file from
     output_path: Path  # Location of the endpoint of the data
-    output_file_name: str  # Name of the output file after download
+    output_file_name: list[str]  # Expected output files, relative to output_path
     manual_url: str  # URL for manual download if automatic download fails
     data_year: int = 0  # Year of the data (for the GRFR data)
 
@@ -43,7 +43,12 @@ CENSUS_MAP_DINFO: DownloadInfo = DownloadInfo(
     file="lcd_000b21a_e.zip",
     url="https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/4/query",
     output_path=Path("data/map_files/census_map"),
-    output_file_name="",
+    output_file_name=[
+        "lcd_000b21a_e.shp",
+        "lcd_000b21a_e.shx",
+        "lcd_000b21a_e.dbf",
+        "lcd_000b21a_e.prj",
+    ],
     manual_url="https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/files-fichiers/lcd_000b21a_e.zip",
 )
 
@@ -52,7 +57,10 @@ CENSUS_POPULATION_DINFO: DownloadInfo = DownloadInfo(
     file="98-401-X2021004_eng_CSV.zip",
     url="https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_CD/A5..1.1.1?format=csv",
     output_path=Path("data/census_population"),
-    output_file_name="98-401-X2021004_English_CSV_data.csv",
+    output_file_name=[
+        "98-401-X2021004_English_CSV_data.csv",
+        "min_98-401-X2021004_English_CSV_data.csv",
+    ],
     manual_url="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/download-telecharger/comp/GetFile.cfm?Lang=E&FILETYPE=CSV&GEONO=004",
 )
 CODERS_DINFO: DownloadInfo = DownloadInfo(
@@ -60,7 +68,7 @@ CODERS_DINFO: DownloadInfo = DownloadInfo(
     file="",
     url="https://api.sesit.ca",
     output_path=Path("CODERS"),
-    output_file_name="",
+    output_file_name=[],
     manual_url="",
 )
 
@@ -69,7 +77,13 @@ HYDRO_DINFO: DownloadInfo = DownloadInfo(
     file="riv_pfaf_7_MERIT_Hydro_v07_Basins_v01.zip",
     url="",
     output_path=Path("data/map_files/MERIT_basin"),
-    output_file_name="",
+    output_file_name=[
+        "riv_pfaf_7_MERIT_Hydro_v07_Basins_v01.cpg",
+        "riv_pfaf_7_MERIT_Hydro_v07_Basins_v01.dbf",
+        "riv_pfaf_7_MERIT_Hydro_v07_Basins_v01.prj",
+        "riv_pfaf_7_MERIT_Hydro_v07_Basins_v01.shp",
+        "riv_pfaf_7_MERIT_Hydro_v07_Basins_v01.shx",
+    ],
     manual_url="https://drive.google.com/drive/folders/1FAZ70JTeDfz8O6wKgqiTPXWX-wy44XwR",
 )
 
@@ -78,7 +92,7 @@ GRFR_DINFO: DownloadInfo = DownloadInfo(
     file="output_pfaf_07_DATA_YEAR.nc",
     url="https://g-9d078a.0f1d28.a567.data.globus.org/",
     output_path=Path("data/map_files/GRFR"),
-    output_file_name="output_pfaf_07_DATA_YEAR.nc",
+    output_file_name=["output_pfaf_07_DATA_YEAR.nc"],
     manual_url="",
 )
 
@@ -87,7 +101,7 @@ HYDRO_RESERVOIR_DINFO: DownloadInfo = DownloadInfo(
     file="2510015-eng.zip",
     url="https://www150.statcan.gc.ca/n1/tbl/csv/25100015-eng.zip",
     output_path=Path("data/statscan_powergen"),
-    output_file_name="",
+    output_file_name=["25100015.csv", "25100015_MetaData.csv"],
     manual_url="https://www150.statcan.gc.ca/n1/tbl/csv/25100015-eng.zip",
 )
 
@@ -96,7 +110,12 @@ CANVEC_DINFO: DownloadInfo = DownloadInfo(
     file="canvec_50K_CA_Res_MGT_shp.zip",
     url="https://ftp.maps.canada.ca/pub/nrcan_rncan/vector/canvec/shp/Res_MGT/canvec_50K_CA_Res_MGT_shp.zip",
     output_path=Path("data/map_files/CANVEC"),
-    output_file_name="",
+    output_file_name=[
+        "canvec_50K_CA_Res_MGT/power_line_1.shp",
+        "canvec_50K_CA_Res_MGT/power_line_1.shx",
+        "canvec_50K_CA_Res_MGT/power_line_1.dbf",
+        "canvec_50K_CA_Res_MGT/power_line_1.prj",
+    ],
     manual_url="https://ftp.maps.canada.ca/pub/nrcan_rncan/vector/canvec/shp/Res_MGT/canvec_50K_CA_Res_MGT_shp.zip",
 )
 
@@ -105,7 +124,7 @@ GHG_DINFO: DownloadInfo = DownloadInfo(
     file="PDGES-GHGRP-GHGEmissionsGES-2004-Present.csv",
     url="https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fmonitor%2Fgreenhouse-gas-reporting-program-ghgrp-facility-greenhouse-gas-ghg-data%2FPDGES-GHGRP-GHGEmissionsGES-2004-Present.csv",
     output_path=Path("data/emission_data"),
-    output_file_name="PDGES-GHGRP-GHGEmissionsGES-2004-Present.csv",
+    output_file_name=["PDGES-GHGRP-GHGEmissionsGES-2004-Present.csv"],
     manual_url="https://data-donnees.az.ec.gc.ca/api/file?path=%2Fsubstances%2Fmonitor%2Fgreenhouse-gas-reporting-program-ghgrp-facility-greenhouse-gas-ghg-data%2FPDGES-GHGRP-GHGEmissionsGES-2004-Present.csv",
 )
 
@@ -114,7 +133,7 @@ CER_EUD_DINFO: DownloadInfo = DownloadInfo(
     file="end-use-demand-2026.csv",
     url="https://www.cer-rec.gc.ca/open/energy/energyfutures2026/end-use-demand-2026.csv",
     output_path=Path("data/CER_data"),
-    output_file_name="end-use-demand-2026.csv",
+    output_file_name=["end-use-demand-2026.csv"],
     manual_url="https://www.cer-rec.gc.ca/open/energy/energyfutures2026/end-use-demand-2026.csv",
 )
 
@@ -137,30 +156,48 @@ def CODERS_pull(request, key, url=None, type="json") -> pd.DataFrame:
     return df
 
 
+def outputs_exists(output_files: list[Path], download_info: DownloadInfo) -> bool:
+    # The full archive and the API provide alternative population datasets.
+    if download_info.type == DownloadInfoTypes.CENSUS_POPULATION:
+        return any(path.is_file() for path in output_files)
+    return all(path.is_file() for path in output_files)
+
+
 def try_download(download_info: DownloadInfo) -> None:
     cwd = os.getcwd()
     data_path = Path(cwd, "data")
     output_path = Path(cwd, download_info.output_path)
 
-    # Check if if the file or the output folder (for zips) already exists in the output path
-    if download_info.output_file_name and os.path.isfile(output_path / download_info.output_file_name):
-        print(f"{output_path}/{download_info.output_file_name} already exists. Skipping download.")
-        return
-    # TODO make check on .zip outputs rather than just the folder
-    elif download_info.output_file_name == "" and os.path.isdir(output_path):
-        print(f"{output_path} already exists. Skipping download.")
+    output_files = [
+        output_path / name.replace("DATA_YEAR", str(download_info.data_year))
+        for name in download_info.output_file_name
+    ]
+
+    # Check if the required output files already exist
+    # if outputs_exists(output_files, download_info):
+    if all(path.is_file() for path in output_files):
+        existing_files = [
+            str(path.relative_to(output_path))
+            for path in output_files
+            if path.is_file()
+        ]
+        print(
+            f"Output files already exist in {output_path}: {existing_files}. Skipping download."
+        )
         return
 
     # Make it if it doesn't exist
     os.makedirs(output_path, exist_ok=True)
 
-    # Check if downloaded (in data or raw but not copied to output path) but not unzipped
+    # Reuse a previously downloaded file or archive.
     if os.path.isfile(data_path / download_info.file):
         print(f"{data_path}/{download_info.file} already exists. Skipping download.")
-        if download_info.type == DownloadInfoTypes.GRFR or download_info.type == DownloadInfoTypes.CER_EUD or download_info.type == DownloadInfoTypes.GHG: 
-            # Copy the GRFR file to the output path
+        if download_info.type in (
+            DownloadInfoTypes.GRFR,
+            DownloadInfoTypes.CER_EUD,
+            DownloadInfoTypes.GHG,
+        ):
             print(f"Copying {download_info.file} to {output_path}/{download_info.file}")
-            os.makedirs(output_path, exist_ok=True)
             shutil.copy(
                 data_path / download_info.file, output_path / download_info.file
             )
@@ -177,15 +214,21 @@ def try_download(download_info: DownloadInfo) -> None:
             case DownloadInfoTypes.CENSUS_POPULATION:
                 population_data = pd.read_csv(download_info.url)
                 population_data.to_csv(
-                    output_path / ("min_" + download_info.output_file_name),
+                    output_path / ("min_" + download_info.output_file_name[0]),
                     encoding="latin-1",
                     index=False,
                 )
 
             # Just download file/csv and put in output_path
-            case DownloadInfoTypes.GRFR | DownloadInfoTypes.CER_EUD | DownloadInfoTypes.GHG:
+            case (
+                DownloadInfoTypes.GRFR
+                | DownloadInfoTypes.CER_EUD
+                | DownloadInfoTypes.GHG
+            ):
                 download_file(download_info.url, output_path / download_info.file)
-                print(f"Downloaded {download_info.file} to {output_path}/{download_info.file}")
+                print(
+                    f"Downloaded {download_info.file} to {output_path}/{download_info.file}"
+                )
             # case DownloadInfoTypes.GHG:
             #     download_file(download_info.url, output_path / download_info.file)
             # case DownloadInfoTypes.CER_EUD:
